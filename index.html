@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You 🌹</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Floating Hearts & Confetti -->
+    <canvas id="canvas-effect"></canvas>
+
+    <!-- Music Control (Fixed Top-Right) -->
+    <div class="control-panel">
+        <button id="music-toggle" aria-label="Toggle Music" class="control-btn muted">
+            <!-- Mute Icon -->
+            <svg id="icon-mute" viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor" d="M3.63 3.63a.996.996 0 0 0 0 1.41L7.29 8.7 7 9H3v6h4l5 5v-6.59l4.18 4.18c-.65.49-1.38.88-2.18 1.11v2.06c1.34-.3 2.57-.92 3.61-1.75l2.06 2.06a.996.996 0 1 0 1.41-1.41L5.05 3.63a.996.996 0 0 0-1.42 0zM19 12c0-1.88-.77-3.58-2.01-4.81l-1.43 1.43C16.31 9.37 17 10.61 17 12c0 .91-.25 1.75-.67 2.48l1.46 1.46A8.921 8.921 0 0 0 19 12zm-3-6.83c2.72.78 4.8 2.97 5.48 5.75l1.51 1.51c-.81-4.23-3.92-7.58-8-8.49v2.06c1.33.27 2.53.86 3.51 1.7l-1.43 1.43c-.7-.59-1.52-1.01-2.42-1.22V5.17zM12 4L9.91 6.09L12 8.18V4z"/>
+            </svg>
+            <!-- Play Icon -->
+            <svg id="icon-play" viewBox="0 0 24 24" width="24" height="24" class="hidden">
+                <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-delicate-piano-17.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Phase 1: The Envelope (Invitation) -->
+    <main id="envelope-container" class="active">
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="letter">
+                    <div class="letter-content">
+                        <span class="letter-emoji">🌹</span>
+                        <h2>Hey Shalu...</h2>
+                        <p>This is a small message from Gp's heart. Will you open it?</p>
+                    </div>
+                </div>
+                <div class="heart-seal" id="heart-seal">
+                    <svg viewBox="0 0 32 32" width="50" height="50">
+                        <path fill="#e63946" d="M16 28.5S2 16.5 2 9.5a7 7 0 0 1 12-4.9 7 7 0 0 1 12 4.9c0 7-14 19-14 19z"/>
+                    </svg>
+                    <span class="click-text">Open Me</span>
+                </div>
+            </div>
+        </div>
+        <p class="envelope-hint">Click the heart seal to open the letter</p>
+    </main>
+
+    <!-- Phase 2: The Main Story Card Container -->
+    <main id="story-container" class="hidden">
+        <!-- Interactive Card Stack -->
+        <div class="card-deck">
+            
+            <!-- Slide 1: Welcome Intro -->
+            <section class="card active" id="slide-1" data-slide="1">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="emoji-header animate-bounce">💝</div>
+                    <h1 class="font-serif">Hi Shalu</h1>
+                    <p class="card-text">
+                        They say that some people come into your life and change it forever. For me, that person is you. Having you in my life has been the absolute best thing that ever happened to me.
+                    </p>
+                    <p class="card-text secondary">
+                        This is a special letter straight from Gp's heart... Click next to read.
+                    </p>
+                    <button class="next-btn" data-next="2">
+                        <span>Read Letter</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Slide 2: The Connection -->
+            <section class="card" id="slide-2" data-slide="2">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="emoji-header animate-pulse">🌸</div>
+                    <h2 class="font-serif">Where It All Began</h2>
+                    <p class="card-text">
+                        Shalu, when we first started talking, I had no idea how important you would become to me. Every conversation we shared was like a spark, and slowly, those sparks lit up my whole world.
+                    </p>
+                    <div class="hearts-decorative">
+                        <span>💖</span><span>✨</span><span>🌸</span>
+                    </div>
+                    <button class="next-btn" data-next="3">
+                        <span>Continue</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Slide 3: What Makes You Special -->
+            <section class="card" id="slide-3" data-slide="3">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="emoji-header rotate-hover">✨</div>
+                    <h2 class="font-serif">The Real You</h2>
+                    <p class="card-text">
+                        It's how deeply kind you are, how easy it is to talk to you about anything, and how your laughter is the sweet melody that brightens up my whole week. You are so special to me.
+                    </p>
+                    <blockquote class="card-quote">
+                        "I looked at you, Shalu, and realized you were my favorite person."
+                    </blockquote>
+                    <button class="next-btn" data-next="4">
+                        <span>Next Slide</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Slide 4: The Realization -->
+            <section class="card" id="slide-4" data-slide="4">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="emoji-header heartbeat">❤️</div>
+                    <h2 class="font-serif">Moving Forward...</h2>
+                    <p class="card-text">
+                        I cherish our friendship more than anything, but my feelings have grown into something far deeper. I don't want to hide behind the label of 'just a friend' anymore.
+                    </p>
+                    <p class="card-text">
+                        I want to hold your hand, be there for you, make you laugh, and stand by you through everything.
+                    </p>
+                    <button class="next-btn" data-next="5">
+                        <span>I have to ask you...</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Slide 5: The Proposal -->
+            <section class="card" id="slide-5" data-slide="5">
+                <div class="card-glow"></div>
+                <div class="card-content proposal-card">
+                    <div class="hearts-ring">💍</div>
+                    <h2 class="font-serif proposal-title">Will you be my girlfriend, Shalu?</h2>
+                    <p class="proposal-subtitle">Let's step out of the friend zone and start a beautiful journey together! 💖</p>
+                    
+                    <div class="proposal-actions">
+                        <button id="btn-yes" class="proposal-btn yes-btn">
+                            <span>Yes, I'd love to! 🥰</span>
+                        </button>
+                        <button id="btn-no" class="proposal-btn no-btn">
+                            <span>No, keep dreaming 😜</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Dot Navigation Indicators -->
+        <div class="dot-indicators">
+            <span class="dot active" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+            <span class="dot" data-slide="4"></span>
+            <span class="dot" data-slide="5"></span>
+        </div>
+    </main>
+
+    <!-- Phase 3: Celebration Screen (Initially Hidden) -->
+    <main id="celebration-container" class="hidden">
+        <div class="celebration-box">
+            <div class="celebration-badge">🎉 Friend Zone officially bypassed! Gp & Shalu are a team! 👩‍❤️‍👨</div>
+            <h1 class="font-serif celebration-title animate-bounce">YAY! ❤️</h1>
+            <h2 class="celebration-subtitle">You just made Gp the happiest person alive, Shalu!</h2>
+            
+            <div class="celebration-details">
+                <p>I can't wait to start this new chapter with you. Let's make it official and plan our first date!</p>
+                
+                <!-- Ticket-style RSVP Card -->
+                <div class="date-ticket">
+                    <div class="ticket-header">
+                        <span>FIRST OFFICIAL DATE</span>
+                        <span class="ticket-heart">❤️</span>
+                    </div>
+                    <div class="ticket-body">
+                        <h3>Coffee, Walks & Long Conversations</h3>
+                        <p class="ticket-sub">Admit it, you were waiting for this too! 😉</p>
+                    </div>
+                    <div class="ticket-footer">
+                        <button id="btn-rsvp" class="rsvp-btn">
+                            <span>Lock it in! 🗓️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="celebration-note">Send me a screenshot of this page to claim your coffee! ☕✨</p>
+        </div>
+    </main>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
